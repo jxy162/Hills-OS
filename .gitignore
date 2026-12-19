@@ -1,0 +1,22 @@
+# Build outputs and local artifacts
+/build/
+/target/
+**/target/
+*.iso
+*.img
+*.raw
+*.log
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local environment files
+.env
+.env.*
+!.env.example

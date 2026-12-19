@@ -1,0 +1,9 @@
+# Keep repository text files LF across Windows/Linux.
+* text=auto eol=lf
+
+# Markdown uses two trailing spaces intentionally for hard line breaks.
+*.md -whitespace
+*.svg text eol=lf
+*.toml text eol=lf
+*.rs text eol=lf
+*.sh text eol=lf
