@@ -132,7 +132,7 @@ M7  山脊 · Ridge         安全加固（KPTI/IOMMU/KASLR 等）+ 审计/发�
 - `Realm`、`Task`、`Thread`、`MemoryObject` 基础对象模型与生命周期；CSpace 与带代际的不透明句柄；基本 `cap_copy`/`cap_mint`/`cap_delete`（`cap_revoke` 可在 M3 完整化）；
 - 每个 Task 独立地址空间（独立 PML4 + 共享内核高半区）；内核栈、用户栈、guard page；上下文切换；
 - 单核抢占式轮转调度器、idle；时间片由 LAPIC tick 驱动；`yield`/`exit`；
-- x86-64 `syscall` 入口：`STAR`/`LSTAR`/`SFMASK` 等初始化、`swapgs`/per-CPU 内核栈、用户上下文保存/恢复、canonical 用户范围校验；最小系统调用集合：`invoke`、能力基础操作、`yield`、`exit`；
+- x86-64 `syscall` 入口：`IA32_STAR`/`IA32_LSTAR`/`IA32_FMASK` 等初始化、`swapgs`/per-CPU 内核栈、用户上下文保存/恢复、canonical 用户范围校验；最小系统调用集合：`invoke`、能力基础操作、`yield`、`exit`；
 - `init` 的 bootstrap ELF 装载（仅启动模块）与进入 Ring 3；初始能力（root Realm、initrd、boot console 等）；boot console 临时能力；
 - 用户态故障终止任务（不 panic 内核）；用户指针校验基础；SMEP/SMAP（若 CPU 支持）；W^X 强制；
 - 测试构建下由内核 bootstrap 装载第二个/多个 Ring 3 测试任务（不通过公共用户态 API）；用于验证抢占、yield、故障隔离与退出清理；
@@ -187,7 +187,7 @@ M7  山脊 · Ridge         安全加固（KPTI/IOMMU/KASLR 等）+ 审计/发�
 
 **必须交付**
 
-- `vfs` 用户态服务：路径解析、句柄（连接范围）、协议（open/read/write/stat/readdir/create/mkdir/unlink/sync/close）；initrd（USTAR）导入的 ramfs；共享 `MemoryObject` 数据面；单主体访问边界文档化；
+- `vfs` 用户态服务：路径解析、句柄（连接范围）、协议（open/read/write/stat/readdir/create/mkdir/unlink/rename/sync/close）；initrd（USTAR）导入的 ramfs；共享 `MemoryObject` 数据面；单主体访问边界文档化；
 - 通用用户态 `procmgr`/loader（由 M3 的 init loader 演化）：从 VFS 读取 ELF、校验并加载、创建 Task、传递参数/能力/标准控制台与 VFS 端点、启动；退出状态/等待/回收；
 - `shell`：交互式命令行；通过 console 输入输出（M4 加入串口输入；可先轮询，后续接中断）；基础命令（ls/cat/echo/mkdir/rm/ps 或等价）；能启动用户程序；
 - init 启动 console、vfs、shell 的启动顺序与能力分配；移除/注销不必要的调试后门；boot console 不再参与正常路径；

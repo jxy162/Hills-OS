@@ -154,7 +154,7 @@ flowchart LR
 
 ### 6.2 系统调用入口
 
-- 使用 `syscall` 指令进入；在 MSR 中配置入口地址、段选择子和用户 RFLAGS 掩码（如 `STAR`、`LSTAR`、`SFMASK`、`EFER.SCE`；以 Intel SDM / AMD APM 为准）。x86-64 的 `syscall` 不自动切换栈，入口必须经 `swapgs`/per-CPU 数据切到内核栈，并保存用户 RSP/RIP/标志。
+- 使用 `syscall` 指令进入；在 MSR 中配置入口地址、段选择子和用户 RFLAGS 掩码（如 `IA32_STAR`、`IA32_LSTAR`、`IA32_FMASK`、`EFER.SCE`；以 Intel SDM / AMD APM 为准）。x86-64 的 `syscall` 不自动切换栈，入口必须经 `swapgs`/per-CPU 数据切到内核栈，并保存用户 RSP/RIP/标志。
 - 入口先验证用户 RIP/RSP 的 canonical 与范围，再进入 Rust 分发；返回路径必须确保用户端重新获得正确的 GS 与寄存器。
 - 初始系统调用集合见 [02 · 架构 §6.1](02-architecture.md)。精确的寄存器约定与错误码在 M2 的 ABI 文档中冻结；用户态只通过 `hills-rt` / `hills-abi` 使用，不直接内联汇编散落各处。
 - 中断门与系统调用入口的栈对齐、红区（red zone）与浮点/SIMD 状态处理必须在 M2 设计实测。内核目标不使用浮点/SIMD；用户态浮点上下文是否支持留给后续版本，避免在陷阱路径中隐含未保存的状态。

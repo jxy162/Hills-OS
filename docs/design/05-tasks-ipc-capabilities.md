@@ -194,7 +194,7 @@ Created（已创建、未运行）
 - root `Realm` 能力（初始配额覆盖全部由内核管理的用户可用资源，由内核按策略保留一部分）；
 - initrd 的只读 `MemoryObject` 能力（模块内容复制到内核拥有的内存或受管的内存对象中）；
 - M2 过渡期的 boot console 能力（M3 用户态 console 就绪后关闭/替换，不属于长期 ABI）；
-- M5 起的平台资源能力（COM1 I/O 端口在 M3 以 `IoRegion` 形式提供；PCI ECAM/ACPI 传递给 devmgr 的方式在 M5 设计）。
+- 平台资源能力：M3 以 `IoRegion` 提供 COM1 I/O 端口；M5 起扩展为设备 MMIO、PCI ECAM/ACPI 与 `IrqHandler` 等，具体传递给 devmgr/驱动的接口在 M5 设计。
 
 启动信息是一个只读页/结构，包含 ABI 版本、初始能力槽含义、initrd 范围、必要启动参数与保留字段；用户态不依赖其中的内核指针或物理地址。`init` 的入口 ABI 是 `hills-abi` 的一部分，M2 开始保持向后兼容；破坏性变更必须升版本并在文档说明。
 
